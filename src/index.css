@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --bg-linen: #FAF7F2;
+  --bg-sage: #F2F5F0;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-border: rgba(255, 255, 255, 0.85);
+  --ink-navy: #1A2433;
+  --ink-muted: #5A6577;
+  --accent-terracotta: #C46243;
+  --accent-azure: #2B7A9E;
+  --accent-gold: #E5A952;
+
+  --font-display-en: 'Cormorant Garamond', Georgia, serif;
+  --font-body-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display-ar: 'Amiri', Georgia, serif;
+  --font-body-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-linen);
+    color: var(--ink-navy);
+    font-family: var(--font-body-en);
+    scroll-behavior: auto; /* Lenis manages smooth scrolling */
+    overflow-x: clip;
+  }
+
+  html[dir='rtl'] {
+    font-family: var(--font-body-ar);
+  }
+
+  body {
+    background-color: var(--bg-linen);
+    color: var(--ink-navy);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display-en);
+    text-wrap: balance;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] .font-display {
+    font-family: var(--font-display-ar);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Frosted sunlit linen glass surfaces */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 32px -12px rgba(26, 36, 51, 0.08);
+}
+
+.hero-glass-card {
+  background: rgba(255, 252, 247, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 18px 38px -14px rgba(26, 36, 51, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.hero-glass-card:hover {
+  background: rgba(255, 253, 250, 0.76);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 22px 44px -12px rgba(26, 36, 51, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Ambient Hero Animations (GPU compositor-only) */
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(-1.8%, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.8%, -0.4%, 0);
+  }
+  100% {
+    transform: translate3d(-1.8%, 0, 0);
+  }
+}
+
+@keyframes birdsGlide {
+  0% {
+    transform: translate3d(-1.2%, 0.4%, 0);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.8%, 0);
+  }
+  100% {
+    transform: translate3d(-1.2%, 0.4%, 0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes skyPulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 34s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-birds-glide {
+  animation: birdsGlide 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sky-pulse {
+  animation: skyPulse 2.2s ease-in-out infinite;
+}
+
+/* Infinite Partner Marquee */
+@keyframes marqueeTrack {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-inner {
+  animation-play-state: paused;
+}
+
+/* Subtle paper grain overlay for editorial warmth (ultra-light, no heavy cost) */
+.linen-section {
+  background-color: var(--bg-linen);
+}
+
+.sage-section {
+  background-color: var(--bg-sage);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 36, 51, 0.22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 98, 67, 0.55);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-drift,
+  .animate-birds-glide,
+  .animate-gentle-float,
+  .marquee-inner {
+    animation: none !important;
+  }
+}
